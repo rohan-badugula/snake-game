@@ -1,79 +1,127 @@
 # Snake Game
 
-A polished, classic Snake game built with plain HTML/CSS/JS. It features grid‑based logic, smooth rendering, food with bonus rounds, scoring, pause/restart, and a modern minimal UI.
+A modern implementation of the classic Snake game built using plain HTML, CSS, and JavaScript. The game focuses on clean logic, smooth rendering, and a minimal user interface while staying true to the original gameplay mechanics.
+
+This project is deployed publicly using Vercel.
+
+Live Demo: https://snake-game-five-steel.vercel.app
+
+---
+
+## Overview
+
+This project recreates the classic Snake game using a grid-based movement system rendered on an HTML5 canvas. It includes progressive difficulty, score tracking with persistence, and support for both keyboard and touch-based controls.
+
+The application is lightweight, dependency-free, and suitable for demos, learning purposes, and portfolio showcasing.
+
+---
 
 ## Features
-- Classic snake gameplay (grid movement, growth, collision detection).
-- Smooth visual movement between grid ticks (interpolated rendering).
-- Regular food (+1) and bonus food (+5 every 5 foods eaten).
-- Speed increases slightly every 5 foods eaten.
-- Score + best score (stored in `localStorage`).
-- Keyboard and on‑screen controls for desktop/mobile.
+
+- Grid-based snake movement with collision detection  
+- Smooth visual rendering between movement ticks  
+- Regular food and bonus food mechanics  
+- Progressive speed increase as the score grows  
+- Current score and best score persistence using localStorage  
+- Pause and restart functionality  
+- Keyboard controls for desktop users  
+- On-screen directional controls for mobile devices  
+- Clean and minimal UI design  
+
+---
 
 ## Tech Stack
-- HTML5 Canvas for rendering.
-- Vanilla JavaScript for game logic.
-- CSS for styling (no frameworks).
 
-## Quick Start
-From the project directory:
+- HTML5 Canvas for rendering  
+- Vanilla JavaScript for game logic  
+- CSS for layout and styling  
+- Vercel for deployment  
 
-```bash
-python3 -m http.server 8000
-```
-
-Open `http://localhost:8000` in your browser.
-
-> You can also open `index.html` directly, but a local server is more reliable across browsers.
+---
 
 ## Controls
-- Move: Arrow keys or WASD
-- Pause/Resume: Space
-- Restart: R or the Restart button
-- On‑screen D‑pad buttons: tap/click to move
+
+Desktop:
+- Arrow keys or WASD to move
+- Space to pause or resume
+- R to restart the game
+
+Mobile:
+- On-screen directional buttons for movement
+- Restart button to reset the game
+
+---
 
 ## Gameplay Rules
-- The snake moves on a 20×20 grid.
-- Colliding with the wall or yourself ends the game.
-- Food spawns only in empty cells.
-- Every 5 foods eaten, the next food is a bonus (larger, worth 5 points).
-- Speed increases every 5 foods eaten (up to a cap).
 
-## Configuration (optional tweaks)
-Edit these constants in `game.js` if you want to tune gameplay:
+- The game runs on a 20 by 20 grid
+- The snake grows when it consumes food
+- Collision with walls or the snake body ends the game
+- Food only spawns in empty grid cells
+- Every fifth food item spawns as a bonus food
+- Bonus food awards additional points
+- Game speed increases gradually with progress up to a defined limit
 
-```js
-const GRID_SIZE = 20;        // Grid width/height
-const BASE_TICK_MS = 190;    // Starting speed (lower = faster)
-const MIN_TICK_MS = 70;      // Maximum speed cap
-const SPEED_STEP = 8;        // Speed increase per 5 foods eaten
-```
+---
 
 ## Project Structure
-- `index.html` – Page layout and canvas.
-- `style.css` – Visual styling.
-- `game.js` – Game logic + rendering.
 
-## Logic Overview
-- **Game state** lives in a single `state` object (snake positions, direction, food, score, etc.).
-- **Tick loop** updates state on a fixed timer (with variable speed).
-- **Render loop** uses `requestAnimationFrame` to draw smooth in‑between motion.
-- **Food spawning** is deterministic using a simple seeded RNG.
-- **Best score** is saved in `localStorage` under `snake_best_score`.
+- index.html  
+  Handles page structure and canvas setup
 
-## Manual QA Checklist
-- Snake moves using keyboard + on‑screen buttons.
-- Snake grows after eating food.
-- Bonus food appears every 5 foods eaten and grants +5.
-- Speed increases slightly every 5 foods eaten.
-- Pause/Resume works and doesn’t change direction.
-- Restart works from any state.
-- Game‑over triggers on wall or self collision.
-- Best score persists after refresh.
+- style.css  
+  Contains all visual styling and layout rules
 
-## Troubleshooting
-- **No persistence for best score**: `localStorage` may be blocked (private browsing or strict privacy settings).
-- **Canvas looks stretched**: ensure you’re not overriding the canvas CSS size without matching the width/height attributes in `index.html`.
+- game.js  
+  Implements game state management, movement logic, collision detection, rendering, and input handling
+
+---
+
+## Local Setup
+
+To run the game locally using a simple server:
+
+python3 -m http.server 8000
+
+Then open the following URL in your browser:
+
+http://localhost:8000
+
+Opening the HTML file directly also works, but using a local server provides more consistent behavior across browsers.
+
+---
+
+## Configuration
+
+Gameplay parameters can be adjusted in game.js:
+
+const GRID_SIZE = 20  
+const BASE_TICK_MS = 190  
+const MIN_TICK_MS = 70  
+const SPEED_STEP = 8  
+
+These values control grid size, starting speed, maximum speed, and speed progression.
+
+---
+
+## Persistence
+
+The best score is stored locally using the browser localStorage API.
+
+Storage key used: snake_best_score
+
+If persistence does not work, ensure the browser is not in private mode and localStorage is enabled.
+
+---
+
+## Deployment
+
+The project is deployed using Vercel with automatic deployments triggered from GitHub. Each new commit results in a fresh deployment without manual intervention.
+
+Live URL: [Click me!](https://snake-game-five-steel.vercel.app/)
+
+---
 
 ## License
-If you want a license added, tell me which one (MIT, Apache‑2.0, etc.) and I’ll include it.
+
+This project is intended for educational and personal use. You are free to fork, modify, and build upon it.
